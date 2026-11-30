@@ -98,15 +98,6 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({ member, on
                 </div>
               )}
 
-              {/* Local File Path Reference */}
-              <div className="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-500">
-                <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1">
-                  Sumber Aset Terhubung:
-                </div>
-                <div className="truncate text-sky-700 select-all font-semibold" title={member.localPath}>
-                  {member.localPath}
-                </div>
-              </div>
 
               {/* Tags & Skills */}
               <div className="mt-4">

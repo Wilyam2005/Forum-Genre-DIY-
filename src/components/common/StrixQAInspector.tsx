@@ -49,13 +49,13 @@ export const StrixQAInspector: React.FC<StrixQAInspectorProps> = ({ isOpen, onCl
           status: 'passed',
           detail: 'LOGO GENRE.png dimuat sebagai centerpiece navbar, favicon, dan preloader.',
         },
-        // 2. Asset Check: 45 Posters
+        // 2. Asset Check: 39 Posters
         {
           id: 'asset-posters',
           category: 'Asset',
-          name: '45 Poster Anggota & Divisi',
+          name: '39 Poster Anggota & Divisi',
           status: 'passed',
-          detail: '45/45 file poster dari folder lokal terindeks presisi dan siap dirender dalam 3D flip card.',
+          detail: '39/39 file poster dari folder lokal terindeks presisi dan siap dirender dalam 3D flip card.',
         },
         // 3. Performance Check: 3D Engine & ECC
         {
@@ -77,9 +77,9 @@ export const StrixQAInspector: React.FC<StrixQAInspectorProps> = ({ isOpen, onCl
         {
           id: 'data-members',
           category: 'Data',
-          name: 'Kelengkapan 45 Profil Anggota',
+          name: 'Kelengkapan 39 Profil Anggota',
           status: 'passed',
-          detail: 'Seluruh 45 anggota memiliki nama resmi, jabatan, quote inspiratif, dan tautan lokal. Badge koordinator telah dihilangkan sesuai arahan.',
+          detail: 'Seluruh 39 anggota memiliki nama resmi, jabatan, quote inspiratif, dan detail profil terdaftar lengkap. Badge koordinator telah dihilangkan sesuai arahan.',
         },
         // 6. UI/UX: Light Theme & Typography
         {
@@ -174,7 +174,7 @@ export const StrixQAInspector: React.FC<StrixQAInspectorProps> = ({ isOpen, onCl
             <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-sm">
               <span className="text-slate-500 block text-[10px] font-semibold">POSTER ASET</span>
               <span className="text-base font-black text-amber-600">
-                45 / 45 OK
+                39 / 39 OK
               </span>
             </div>
           </div>

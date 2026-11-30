@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
                 { label: 'Beranda Utama', href: '#hero' },
                 { label: 'Filosofi AnomAdiwarna', href: '#about' },
                 { label: 'Kegiatan Genre DIY', href: '#kegiatan' },
-                { label: 'Galeri 45 Anggota & Divisi', href: '#team' },
+                { label: 'Galeri 39 Anggota & Divisi', href: '#team' },
                 { label: 'Program Kerja & Timeline', href: '#programs' },
               ].map((link) => (
                 <li key={link.href}>

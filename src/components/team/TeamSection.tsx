@@ -94,7 +94,7 @@ export const TeamSection: React.FC = () => {
           transition={{ delay: 0.2 }}
           className="mt-4 text-sm sm:text-base text-slate-600 font-normal"
         >
-          Dokumentasi poster resmi 45 insan muda Kabinet AnomAdiwarna. Hover kartu untuk merasakan tilt 3D interaktif — klik tombol putar untuk flip detail anggota.
+          Dokumentasi poster resmi 39 insan muda Kabinet AnomAdiwarna. Hover kartu untuk merasakan tilt 3D interaktif — klik tombol putar untuk flip detail anggota.
         </motion.p>
       </div>
 

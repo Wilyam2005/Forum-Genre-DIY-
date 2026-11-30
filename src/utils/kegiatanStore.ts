@@ -1,6 +1,6 @@
 import type { Kegiatan, KategoriKegiatan, TautanCepat } from '../types/kegiatan';
 
-const STORAGE_KEY = 'genre_diy_kegiatan';
+const STORAGE_KEY = 'genre_diy_kegiatan_v3';
 const ADMIN_KEY = 'genre_diy_admin_auth';
 const FEATURED_NEWS_KEY = 'genre_diy_featured_news';
 const QUICK_LINKS_KEY = 'genre_diy_quick_links';
@@ -31,226 +31,181 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const SEED_DATA: Kegiatan[] = [
   {
     id: 'keg-001',
-    judul: 'Seminar Nasional Generasi Berencana 2025',
-    slug: 'seminar-nasional-generasi-berencana-2025',
-    ringkasan: 'Seminar bertema "Remaja Sehat, Indonesia Kuat" dengan pembicara dari BKKBN Pusat dan akademisi UGM. Dihadiri lebih dari 300 peserta dari seluruh DIY.',
-    konten: `## Seminar Nasional Generasi Berencana 2025
+    judul: 'Open Registration Pemilihan Duta Genre D.I. Yogyakarta 2027',
+    slug: 'open-registration-duta-genre-diy-2027',
+    ringkasan: 'Pemilihan Duta Genre DIY 2027 resmi dibuka mulai 25 November hingga 11 Desember 2026. Saatnya generasi muda DIY mengambil peran, menyuarakan inspirasi, dan memimpin perubahan.',
+    konten: `## ✨ OPEN REGISTRATION DUTA GENRE DIY 2027 ✨
 
-Forum Genre D.I. Yogyakarta sukses menggelar **Seminar Nasional Generasi Berencana 2025** yang bertema *"Remaja Sehat, Indonesia Kuat"*. Kegiatan berlangsung di Gedung Kuliah Umum UGM dan dihadiri lebih dari **300 peserta** dari berbagai kabupaten/kota se-DIY.
+*It’s your time to shine! 🌟*
 
-### Pembicara Utama
-- **Dr. Hasto Wardoyo, Sp.OG(K)** – Kepala BKKBN Pusat
-- **Prof. Ova Emilia, M.Med.Ed., Ph.D.** – Guru Besar Fakultas Kedokteran UGM
-- **Kak Aulia Rachman** – Ketua Forum Genre DIY Kabinet AnomAdiwarna
+Pemilihan Duta Genre Daerah Istimewa Yogyakarta 2027 resmi dibuka! Saatnya generasi muda Daerah Istimewa Yogyakarta mengambil peran, menyuarakan inspirasi, dan menjadi bagian dari gerakan perubahan bagi remaja.
 
-### Agenda Kegiatan
-1. Registrasi & Welcome Coffee (08.00–09.00 WIB)
-2. Pembukaan & Menyanyikan Lagu Indonesia Raya (09.00–09.30)
-3. Sesi Seminar Panel (09.30–12.00)
-4. ISHOMA (12.00–13.00)
-5. Diskusi Kelompok & Workshop Mini (13.00–15.30)
-6. Penutupan & Doorprize (15.30–16.00)
+Kami mencari generasi muda yang siap bertumbuh, berproses, berkontribusi, serta menjadi representasi Generasi Berencana yang inspiratif, berintegritas, dan berdampak nyata bagi masyarakat.
 
-### Hasil & Dampak
-Seminar ini menghasilkan **Deklarasi Remaja Berencana DIY 2025** yang ditandatangani oleh perwakilan dari 5 kabupaten/kota. Peserta juga mendapatkan modul edukasi kesehatan reproduksi yang dapat diimplementasikan di PIK-R masing-masing.`,
-    tanggal: '2025-03-15',
-    lokasi: 'Gedung Kuliah Umum UGM, Yogyakarta',
-    kategori: 'Seminar',
-    divisi: 'HUMAS',
-    gambarUtama: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
-    galeri: [
-      'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=80',
-      'https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=80',
-    ],
-    tags: ['seminar', 'kesehatan reproduksi', 'generasi berencana', 'UGM'],
-    penulis: 'Divisi HUMAS',
+> "Bukan sekadar tentang gelar, melainkan tentang perjalanan, pengabdian, dan keberanian untuk membawa perubahan."
+
+### 📅 Linimasa Pendaftaran:
+- **Periode Registrasi**: 25 November – 11 Desember 2026
+- **Seleksi Berkas & Administrasi**: Desember 2026
+- **Audisi & Pembekalan**: Awal 2027
+- **Grand Final**: D.I. Yogyakarta
+
+### Kriteria Calon Duta:
+1. Remaja berdomisili atau menempuh pendidikan di Daerah Istimewa Yogyakarta.
+2. Memiliki komitmen tinggi terhadap Triad KRR (Pernikahan Dini, Seks Pranikah, NAPZA).
+3. Memiliki jiwa kepemimpinan, kepedulian sosial, dan komunikasi publik yang baik.
+
+*Are you ready to take the stage and be the next Duta Genre DIY 2027? Saatnya melangkah, saatnya menginspirasi! 💫*`,
+    tanggal: '2026-11-24',
+    lokasi: 'D.I. Yogyakarta',
+    kategori: 'Lomba',
+    divisi: 'PSDM',
+    gambarUtama: '/kegiatan/kegiatan-DgJh9WpkoSz.jpg',
+    galeri: ['/kegiatan/kegiatan-DgJh9WpkoSz.jpg'],
+    tags: ['DutaGenre2027', 'PemilihanDuta', 'AnomAdiwarna', 'ArtulaAdiwangsa', 'DIYIstimewaBerkarya'],
+    penulis: 'Paguyuban Duta Genre DIY',
     diterbitkan: true,
-    dibuatPada: '2025-03-16T10:00:00.000Z',
-    diperbarui: '2025-03-16T10:00:00.000Z',
-    jumlahViews: 248,
+    dibuatPada: '2026-11-24T10:00:00.000Z',
+    diperbarui: '2026-11-24T10:00:00.000Z',
+    jumlahViews: 412,
   },
   {
     id: 'keg-002',
-    judul: 'Workshop Konten Kreatif & Digital Marketing Remaja',
-    slug: 'workshop-konten-kreatif-digital-marketing',
-    ringkasan: 'Workshop intensif pembuatan konten media sosial untuk PIK-R se-DIY. Peserta belajar storytelling, desain grafis, dan strategi kampanye digital.',
-    konten: `## Workshop Konten Kreatif & Digital Marketing Remaja
+    judul: 'Genreativity: Workshop Desain Grafis & Strategi Komunikasi Media Sosial',
+    slug: 'genreativity-workshop-desain-grafis-medsos',
+    ringkasan: 'Bidang Media dan Komunikasi Forum Genre DIY menyelenggarakan workshop Genreativity: Genre in Kreativity untuk mengasah keterampilan desain poster dan strategi branding digital organisasi.',
+    konten: `## Keseruan Workshop Genreativity: Genre in Kreativity
 
-Divisi **EKRAF & MEDKOM** Forum Genre DIY menggelar workshop intensif selama **2 hari penuh** bagi pengelola media sosial PIK-R se-D.I. Yogyakarta.
+Keseruan dan antusiasme terasa sepanjang kegiatan **Genreativity: Genre in Kreativity** yang diselenggarakan oleh Bidang Media dan Komunikasi Forum Genre D.I. Yogyakarta. Workshop desain grafis ini menjadi ruang belajar bareng untuk mengasah kemampuan visual dan strategi komunikasi digital agar konten edukasi remaja makin relevan dan menarik di media sosial.
 
-### Materi Workshop
-**Hari 1 – Konten Kreatif**
-- Dasar-dasar storytelling untuk remaja
-- Teknik fotografi menggunakan smartphone
-- Desain grafis dengan Canva Pro
-- Caption writing yang engaging
+### Sambutan & Narasumber:
+- **Bapak Utomo Budi Santoso, S.Pd** (Perwakilan BKKBN DIY)
+- **Kak Apt. Noer Ahmad Syafi'ai, S.Far** (Ketua Umum Forum Genre DIY)
+- **Kak Wilyam Yazid Hamdi** – Pemaparan materi seputar branding dan strategi media sosial organisasi
+- **Kak Dhea Amalia Nur Hidayah & Kak Nurul Ismawati** – Eksplorasi fitur Canva pro serta seni tipografi untuk konten visual
 
-**Hari 2 – Digital Strategy**
-- Algoritma Instagram & TikTok 2025
-- Pembuatan konten video pendek
-- Strategi kampanye sosial PIK-R
-- Analytics & reporting media sosial
-
-### Output Peserta
-Setiap PIK-R pulang dengan **konten siap posting** dan **kalender editorial** selama 1 bulan ke depan.`,
-    tanggal: '2025-04-20',
-    lokasi: 'Co-Working Space YogLoop, Jl. Magelang Km 6',
+### Praktik Kolaboratif Peserta:
+Tidak hanya teori, para peserta juga langsung praktik membuat poster secara berkelompok dengan berbagai mosi edukasi seputar kesehatan reproduksi, pencegahan kekerasan seksual, hingga perencanaan kehidupan berkeluarga. Terima kasih untuk seluruh peserta dan pihak yang telah menyukseskan kegiatan ini!`,
+    tanggal: '2026-11-23',
+    lokasi: 'Aula BKKBN DIY, Yogyakarta',
     kategori: 'Workshop',
-    divisi: 'EKRAF',
-    gambarUtama: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80',
-    galeri: [
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80',
-    ],
-    tags: ['workshop', 'konten kreatif', 'digital marketing', 'PIK-R', 'media sosial'],
-    penulis: 'Divisi EKRAF',
+    divisi: 'MEDKOM',
+    gambarUtama: '/kegiatan/kegiatan-DgG7qJLkpl8.jpg',
+    galeri: ['/kegiatan/kegiatan-DgG7qJLkpl8.jpg'],
+    tags: ['Genreativity', 'DesainGrafis', 'MEDKOM', 'Canva', 'Branding', 'MediaSosial'],
+    penulis: 'Bidang Media dan Komunikasi (MEDKOM)',
     diterbitkan: true,
-    dibuatPada: '2025-04-21T08:00:00.000Z',
-    diperbarui: '2025-04-21T08:00:00.000Z',
-    jumlahViews: 182,
+    dibuatPada: '2026-11-23T11:00:00.000Z',
+    diperbarui: '2026-11-23T11:00:00.000Z',
+    jumlahViews: 326,
   },
   {
     id: 'keg-003',
-    judul: 'Bakti Sosial Genre Goes to Desa – Gunungkidul',
-    slug: 'bakti-sosial-genre-goes-to-desa-gunungkidul',
-    ringkasan: 'Kegiatan bakti sosial ke Desa Paliyan, Gunungkidul. Pembagian sembako, penyuluhan kesehatan remaja, dan pembersihan lingkungan bersama warga.',
-    konten: `## Bakti Sosial Genre Goes to Desa – Gunungkidul
+    judul: 'Genre Expo: Hamemayu Jiwa di SMA Negeri 1 Kasihan Bantul',
+    slug: 'genre-expo-hamemayu-jiwa-sman-1-kasihan',
+    ringkasan: 'Ruang mengenali rasa, memahami diri, dan merawat jiwa melalui implementasi Modul Hamemayu Jiwa yang terintegrasi dengan nilai-nilai Sumbu Filosofi Yogyakarta.',
+    konten: `## 🌿 DOKUMENTASI GENRE EXPO: HAMEMAYU JIWA 🌿
 
-Dalam rangka memperingati **Hari Remaja Internasional**, Forum Genre DIY bersama Forum Genre Kabupaten Gunungkidul menggelar kegiatan bakti sosial bertajuk **"Genre Goes to Desa"** di Desa Paliyan.
+*Ruang untuk mengenali rasa, memahami diri, dan merawat jiwa. 💙*
 
-### Rangkaian Kegiatan
-- 🌅 **07.00** – Berangkat dari Yogyakarta
-- 🏡 **09.00** – Tiba & Pembukaan oleh Kepala Desa
-- 🩺 **09.30–11.30** – Penyuluhan Kesehatan Remaja & Konseling
-- 🍱 **12.00** – Pembagian 150 paket sembako
-- 🌿 **13.00–15.00** – Kerja bakti & penanaman pohon
-- 🎉 **15.30** – Pentas seni & penutupan
+Melalui **Genre Expo: Hamemayu Jiwa**, peserta diajak untuk mengekspresikan perasaan melalui *mood board* sebagai bentuk implementasi Modul Hamemayu Jiwa yang terintegrasi dengan nilai-nilai **Sumbu Filosofi Yogyakarta**.
 
-### Penerima Manfaat
-Kegiatan ini menyentuh **±200 warga** termasuk 50 remaja usia PIK-R yang mendapatkan penyuluhan langsung dari kader Genre DIY.`,
-    tanggal: '2025-08-12',
-    lokasi: 'Desa Paliyan, Kec. Paliyan, Gunungkidul',
+### Menjaga Kesehatan Jiwa Remaja:
+Lewat kegiatan interaktif ini, diharapkan remaja semakin berani mengenali emosinya, memahami dirinya, serta menyadari bahwa setiap perasaan layak untuk didengar dan dipahami. Sebab, menjaga kesehatan jiwa dimulai dari mengenali apa yang kita rasakan. 🫶🏻
+
+📍 SMA Negeri 1 Kasihan, Bantul  
+📅 20 November 2026`,
+    tanggal: '2026-11-20',
+    lokasi: 'SMA Negeri 1 Kasihan, Bantul',
     kategori: 'Sosial',
     divisi: 'P4M',
-    gambarUtama: 'https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=800&q=80',
-    galeri: [
-      'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80',
-      'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80',
-    ],
-    tags: ['bakti sosial', 'gunungkidul', 'kesehatan', 'remaja', 'desa'],
+    gambarUtama: '/kegiatan/kegiatan-Df9jX3UkjbW.jpg',
+    galeri: ['/kegiatan/kegiatan-Df9jX3UkjbW.jpg'],
+    tags: ['HamemayuJiwa', 'GenreExpo', 'KesehatanMental', 'P4M', 'Bantul', 'SumbuFilosofi'],
     penulis: 'Divisi P4M',
     diterbitkan: true,
-    dibuatPada: '2025-08-13T07:00:00.000Z',
-    diperbarui: '2025-08-13T07:00:00.000Z',
-    jumlahViews: 310,
+    dibuatPada: '2026-11-20T09:30:00.000Z',
+    diperbarui: '2026-11-20T09:30:00.000Z',
+    jumlahViews: 289,
   },
   {
     id: 'keg-004',
-    judul: 'Pelatihan Fasilitator PIK-R Angkatan III 2025',
-    slug: 'pelatihan-fasilitator-pik-r-angkatan-iii',
-    ringkasan: 'Pelatihan intensif 3 hari untuk calon fasilitator PIK-R se-DIY. Materi meliputi konseling sebaya, komunikasi efektif, dan manajemen organisasi.',
-    konten: `## Pelatihan Fasilitator PIK-R Angkatan III 2025
+    judul: 'Penguatan PIK Remaja di Sekolah Rakyat SRMA 20 Sleman',
+    slug: 'penguatan-pik-remaja-sekolah-rakyat-srma-20-sleman',
+    ringkasan: 'Forum Genre DIY bersama Duta Genre DIY hadir di SRMA 20 Sleman dalam agenda pendampingan dan penguatan aktivitas kelembagaan PIK Remaja di Sekolah Rakyat.',
+    konten: `## Penguatan PIK Remaja di Sekolah Rakyat SRMA 20 Sleman
 
-Divisi **PSDM** Forum Genre DIY kembali hadir dengan **Pelatihan Fasilitator PIK-R Angkatan III** — program rutin tahunan untuk mencetak kader Genre yang unggul dan siap memimpin.
+Forum Genre DIY bersama Duta Genre DIY berkesempatan hadir di **SRMA 20 Sleman** dalam kegiatan *Penguatan PIK Remaja di Sekolah Rakyat*. Senang sekali rasanya bisa berbagi cerita, berdiskusi bareng, dan melihat langsung semangat rekan-rekan remaja di sana.
 
-### Peserta
-- 60 peserta dari PIK-R Pelajar & Mahasiswa se-DIY
-- Mewakili 15 sekolah/perguruan tinggi
+### Fokus Kolaborasi:
+- Sharing session dan motivasi sebaya oleh Duta Genre DIY
+- Optimalisasi peran konselor sebaya dan pendidik sebaya di sekolah
+- Rencana aksi kolaboratif kegiatan remaja sehat dan terencana
 
-### Kurikulum Pelatihan
-| Sesi | Materi | Pemateri |
-|------|--------|----------|
-| 1 | Dasar-dasar Genre & PIK-R | Kord. PSDM |
-| 2 | Konseling Sebaya | Psikolog BKKBN |
-| 3 | Komunikasi Efektif | Trainer Muda |
-| 4 | Manajemen Organisasi | BPH Genre DIY |
-| 5 | Simulasi & Praktik | Tim Fasilitator |
-
-Peserta yang lulus mendapatkan **Sertifikat Fasilitator PIK-R** yang diakui BKKBN D.I. Yogyakarta.`,
-    tanggal: '2025-09-05',
-    lokasi: 'Balai Diklat BKKBN DIY, Yogyakarta',
-    kategori: 'Pelatihan',
+Semoga obrolan hangat ini membangkitkan pergerakan PIK Remaja di sekolah agar semakin aktif, mandiri, dan berdampak positif bagi sesama siswa!`,
+    tanggal: '2026-11-18',
+    lokasi: 'SRMA 20 Sleman, D.I. Yogyakarta',
+    kategori: 'Kunjungan',
     divisi: 'PSDM',
-    gambarUtama: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80',
-    galeri: [],
-    tags: ['pelatihan', 'fasilitator', 'PIK-R', 'PSDM', 'kader'],
+    gambarUtama: '/kegiatan/kegiatan-Df4YommkpCI.jpg',
+    galeri: ['/kegiatan/kegiatan-Df4YommkpCI.jpg'],
+    tags: ['PIKRemaja', 'SekolahRakyat', 'SRMA20Sleman', 'DutaGenre', 'PSDM'],
     penulis: 'Divisi PSDM',
     diterbitkan: true,
-    dibuatPada: '2025-09-06T09:00:00.000Z',
-    diperbarui: '2025-09-06T09:00:00.000Z',
-    jumlahViews: 195,
+    dibuatPada: '2026-11-18T10:00:00.000Z',
+    diperbarui: '2026-11-18T10:00:00.000Z',
+    jumlahViews: 215,
   },
   {
     id: 'keg-005',
-    judul: 'Kampanye "Stop Pernikahan Dini" di Car Free Day Malioboro',
-    slug: 'kampanye-stop-pernikahan-dini-cfd-malioboro',
-    ringkasan: 'Aksi kampanye kreatif di CFD Malioboro dengan flash mob, pembagian leaflet, dan instalasi seni interaktif. Menjangkau ribuan warga Yogyakarta.',
-    konten: `## Kampanye "Stop Pernikahan Dini" di Car Free Day Malioboro
+    judul: 'Pojok Rumah Rasa: Ruang Penerimaan & Ekspresi Emosi Remaja',
+    slug: 'pojok-rumah-rasa-ruang-penerimaan-emosi',
+    ringkasan: 'Setiap perasaan punya ruang untuk diterima. Melalui Pojok Rumah Rasa dan sudut Hamemayu Jiwa, pengunjung diajak mengenali suasana hati lewat sticky notes dan stiker emoji.',
+    konten: `## 🌷 POJOK RUMAH RASA 🌷
 
-Forum Genre DIY turun ke jalan! Dalam aksi bertajuk **"Muda, Berencana, Berdampak"**, anggota Forum Genre dari 5 kabupaten/kota berkumpul di **kawasan Malioboro** saat Car Free Day.
+*Setiap perasaan punya ruang untuk diterima, setiap cerita punya tempat untuk disampaikan. 🤍*
 
-### Highlight Kegiatan
-🎭 **Flash Mob** – 45 anggota Genre tampil dengan koreografi bertema "Remaja Berencana" yang menarik perhatian ribuan pengunjung CFD.
+Melalui kegiatan **Pojok Rumah Rasa**, pengunjung diajak untuk sejenak mengenali dan mengekspresikan perasaan yang sedang dirasakan:
+1. **Media Sticky Note**: Pada sudut Hamemayu Jiwa, pengunjung dapat menuangkan curahan hati maupun suasana hati hari ini.
+2. **Stiker Emoji**: Pada Pojok Rumah Rasa, pengunjung merepresentasikan perasaannya dengan menempelkan stiker emoji sesuai suasana batin masing-masing.
 
-🖼️ **Instalasi Seni** – Photo booth interaktif dengan properti edukasi tentang dampak pernikahan dini.
-
-📋 **Pembagian Materi** – 1.000 leaflet dan 500 booklet edukasi kesehatan reproduksi remaja.
-
-📱 **Live Streaming** – Total penonton live di Instagram & TikTok mencapai **4.500+** akun.
-
-### Dampak
-Pasca kegiatan, akun Instagram @genre_diy mengalami kenaikan followers sebesar **+1.200** dan konten campaign viral dengan total reach **85.000+**.`,
-    tanggal: '2025-10-05',
-    lokasi: 'Kawasan Malioboro, Yogyakarta',
-    kategori: 'Kampanye',
-    divisi: 'HUMAS',
-    gambarUtama: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
-    galeri: [
-      'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&q=80',
-    ],
-    tags: ['kampanye', 'pernikahan dini', 'malioboro', 'CFD', 'flash mob'],
-    penulis: 'Divisi HUMAS',
+> *Karena mengenali perasaan adalah langkah awal untuk memahami diri sendiri. Tidak apa-apa untuk merasa, tidak semua hal harus selalu baik-baik saja.*`,
+    tanggal: '2026-11-17',
+    lokasi: 'Yogyakarta',
+    kategori: 'Sosial',
+    divisi: 'P4M',
+    gambarUtama: '/kegiatan/kegiatan-Df2ArwIEsP5.jpg',
+    galeri: ['/kegiatan/kegiatan-Df2ArwIEsP5.jpg'],
+    tags: ['HamemayuJiwa', 'PojokRumahRasa', 'KesehatanJiwa', 'P4M', 'AnomAdiwarna'],
+    penulis: 'Divisi P4M',
     diterbitkan: true,
-    dibuatPada: '2025-10-06T11:00:00.000Z',
-    diperbarui: '2025-10-06T11:00:00.000Z',
-    jumlahViews: 521,
+    dibuatPada: '2026-11-17T09:00:00.000Z',
+    diperbarui: '2026-11-17T09:00:00.000Z',
+    jumlahViews: 198,
   },
   {
     id: 'keg-006',
-    judul: 'Rapat Koordinasi Kabupaten/Kota Se-DIY Q4 2025',
-    slug: 'rakor-kabupaten-kota-q4-2025',
-    ringkasan: 'Rapat koordinasi triwulan IV membahas evaluasi program kerja 2025 dan perencanaan awal 2026. Dihadiri seluruh perwakilan Forum Genre 5 kab/kota.',
-    konten: `## Rapat Koordinasi Kabupaten/Kota Se-DIY Q4 2025
+    judul: 'Rapat Koordinasi Kunjungan Delegasi Internasional: Study Visit Active Aging',
+    slug: 'rakor-kunjungan-delegasi-internasional-active-aging',
+    ringkasan: 'Forum Genre DIY mematangkan persiapan penyambutan tamu mancanegara dalam agenda Study Visit on Strengthening Active Aging and Resilient Social Protection System.',
+    konten: `## Persiapan Menyambut Tamu Mancanegara di Yogyakarta
 
-BPH Forum Genre DIY menyelenggarakan **Rapat Koordinasi Triwulan IV** sebagai forum evaluasi dan perencanaan antar kabupaten/kota se-D.I. Yogyakarta.
+Mematangkan langkah untuk menyambut tamu mancanegara di Yogyakarta. Pada Selasa, 17 November 2026, **Forum Genre Indonesia Daerah Istimewa Yogyakarta** turut serta dalam **Rapat Koordinasi Persiapan Kunjungan Delegasi Internasional** untuk agenda *Study Visit on Strengthening Active Aging and Resilient Social Protection System*.
 
-### Agenda Utama
-1. Laporan Realisasi Program Kerja 2025 per Divisi
-2. Evaluasi Kolaborasi Antar-Forum Kab/Kota
-3. Review Anggaran & Keuangan
-4. Perencanaan Program Kerja 2026 (awal)
-5. Pembahasan Kalender Kegiatan Bersama
-
-### Peserta
-- Ketua & Sekretaris Forum Genre dari 5 Kab/Kota
-- BPH Forum Genre DIY (semua divisi)
-- Perwakilan BKKBN DIY sebagai pembina
-
-### Keputusan Penting
-✅ Penetapan 3 program unggulan kolaborasi 2026  
-✅ Pembentukan tim kerja lintas kabupaten  
-✅ Jadwal konsolidasi PIK-R semester I 2026`,
-    tanggal: '2025-11-02',
-    lokasi: 'Aula BKKBN DIY, Jl. Kenari No. 58',
+### Sinergi & Komitmen:
+Pertemuan ini menjadi ruang diskusi strategis bersama para pemangku kepentingan guna memastikan seluruh rangkaian penyambutan serta kolaborasi berjalan optimal. Forum Genre DIY berkomitmen untuk terus berperan aktif dalam mendukung penguatan isu kelanjutusiaan dan sistem perlindungan sosial yang tangguh. Salam Genre!`,
+    tanggal: '2026-11-17',
+    lokasi: 'Perwakilan BKKBN D.I. Yogyakarta',
     kategori: 'Rapat',
     divisi: 'BPH',
-    gambarUtama: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&q=80',
-    galeri: [],
-    tags: ['rakor', 'koordinasi', 'BPH', 'evaluasi', 'perencanaan'],
-    penulis: 'Divisi BPH',
+    gambarUtama: '/kegiatan/kegiatan-Df11AJCErll.jpg',
+    galeri: ['/kegiatan/kegiatan-Df11AJCErll.jpg'],
+    tags: ['StudyVisit', 'ActiveAging', 'DelegasiInternasional', 'BPH', 'BKKBN', 'Yogyakarta'],
+    penulis: 'Divisi BPH & Humas',
     diterbitkan: true,
-    dibuatPada: '2025-11-03T08:00:00.000Z',
-    diperbarui: '2025-11-03T08:00:00.000Z',
-    jumlahViews: 134,
+    dibuatPada: '2026-11-17T11:00:00.000Z',
+    diperbarui: '2026-11-17T11:00:00.000Z',
+    jumlahViews: 176,
   },
 ];
 
@@ -264,7 +219,13 @@ function getAllRaw(): Kegiatan[] {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_DATA));
       return SEED_DATA;
     }
-    return JSON.parse(raw) as Kegiatan[];
+    const parsed = JSON.parse(raw) as Kegiatan[];
+    // Auto-migrate if any item still has unsplash URL or old data
+    if (parsed.some(item => item.gambarUtama && item.gambarUtama.includes('unsplash.com'))) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_DATA));
+      return SEED_DATA;
+    }
+    return parsed;
   } catch {
     return SEED_DATA;
   }

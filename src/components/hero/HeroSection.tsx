@@ -99,7 +99,7 @@ export const HeroSection: React.FC = () => {
               className="group flex items-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl bg-[#008dd3] hover:bg-[#0079b8] text-white font-bold text-sm shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 animate-genre-glow"
             >
               <Users className="w-4 h-4 text-white/80 group-hover:rotate-6 transition-transform" />
-              <span>Jajaran 45 Anggota & Divisi</span>
+              <span>Jajaran 39 Anggota & Divisi</span>
               <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
             </a>
 

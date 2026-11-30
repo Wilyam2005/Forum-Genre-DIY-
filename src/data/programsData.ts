@@ -44,7 +44,7 @@ export const FLAGSHIP_PROGRAMS: ProgramItem[] = [
     impactMetrics: [
       { label: 'Forum Kab/Kota', value: '5 Wilayah' },
       { label: 'Sesi Evaluasi', value: 'Per Semester' },
-      { label: 'Pengurus Aktif', value: '45 Insan' },
+      { label: 'Pengurus Aktif', value: '39 Insan' },
     ],
     status: 'Sedang Berjalan',
     highlights: [
@@ -374,7 +374,7 @@ export const FLAGSHIP_PROGRAMS: ProgramItem[] = [
     description:
       'Forum pengkajian kurikulum dan pendalaman materi (capacity building) untuk internal pengurus FGI DIY sebagai landasan teoretis sebelum mengeksekusi program di lapangan.',
     impactMetrics: [
-      { label: 'Peserta Per Sesi', value: '45 Pengurus' },
+      { label: 'Peserta Per Sesi', value: '39 Pengurus' },
       { label: 'Materi Dikaji', value: '20+ Modul' },
       { label: 'Frekuensi', value: 'Dwi-Bulanan' },
     ],
@@ -397,7 +397,7 @@ export const FLAGSHIP_PROGRAMS: ProgramItem[] = [
     description:
       'Upaya menjaga soliditas dan motivasi pengurus melalui kegiatan team building (Retas Batas) serta penganugerahan apresiasi bulanan bagi figur internal yang memiliki kinerja cemerlang.',
     impactMetrics: [
-      { label: 'Peserta Team Building', value: '45 Pengurus' },
+      { label: 'Peserta Team Building', value: '39 Pengurus' },
       { label: 'Penerima Award', value: 'Bulanan' },
       { label: 'Soliditas Internal', value: 'Terukur & Meningkat' },
     ],
@@ -417,7 +417,7 @@ export const TIMELINE_EVENTS = [
     date: 'Januari 2025',
     title: 'Pelantikan & Rakerda Kabinet AnomAdiwarna',
     division: 'BPH & PSDM',
-    desc: 'Pengukuhan resmi jajaran 45 pengurus 2025–2027 di hadapan Perwakilan BKKBN DIY dan penetapan Rencana Strategis (Renstra) AnomAdiwarna.',
+    desc: 'Pengukuhan resmi jajaran 39 pengurus 2025–2027 di hadapan Perwakilan BKKBN DIY dan penetapan Rencana Strategis (Renstra) AnomAdiwarna.',
     status: 'Selesai',
   },
   {
