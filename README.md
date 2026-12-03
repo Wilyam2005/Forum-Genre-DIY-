@@ -1,7 +1,7 @@
 # Website Profil Organisasi Forum Genre D.I. Yogyakarta
 ## Kabinet AnomAdiwarna (Masa Bakti 2025 - 2027)
 
-Website resmi profil organisasi **Forum Genre D.I. Yogyakarta (Generasi Berencana Daerah Istimewa Yogyakarta)** untuk **Kabinet AnomAdiwarna** masa bakti **2025 - 2027**. Didesain dengan estetika modern, berjiwa muda (*youthful & energetic*), dilengkapi elemen **3D WebGL interaktif**, tata letak **Bento-Grid asimetris**, **kartu 3D flip effect** untuk 45 anggota & divisi, timeline kegiatan, dan sistem pengujian QA bawaan (**Strix**).
+Website resmi profil organisasi **Forum Genre D.I. Yogyakarta (Generasi Berencana Daerah Istimewa Yogyakarta)** untuk **Kabinet AnomAdiwarna** masa bakti **2025 - 2027**. Didesain dengan estetika modern, berjiwa muda (*youthful & energetic*), dilengkapi elemen **3D WebGL interaktif**, tata letak **Bento-Grid asimetris**, **kartu 3D flip effect** untuk 39 anggota & divisi, timeline kegiatan, dan sistem pengujian QA bawaan (**Strix**).
 
 ---
 
@@ -12,7 +12,7 @@ Website resmi profil organisasi **Forum Genre D.I. Yogyakarta (Generasi Berencan
 2. **Hero Section 3D Interaktif (Three.js WebGL)**
    - Tipografi 3D responsif mouse "*Kabinet AnomAdiwarna 2025-2027*".
    - Inti lambang 3D geometris, cincin orbital emas-biru-toska, 5 satelit kabupaten/kota se-DIY, dan gugusan bintang partikel dinamis.
-   - Indikator statistik organisasi: 45 Pengurus, 6 Bidang/Divisi, 5 Kab/Kota, 100% Remaja Berencana.
+   - Indikator statistik organisasi: 39 Pengurus, 6 Bidang/Divisi, 5 Kab/Kota, 100% Remaja Berencana.
 3. **Tentang Kami & Asymmetrical Bento Grid**
    - **Filosofi AnomAdiwarna**: Makna kata *Anom* (Muda, Inovatif, Pelopor) & *Adiwarna* (Sangat Indah, Cemerlang, Berkilau).
    - **Triad KKR**: Edukasi tolak pernikahan dini, seks pranikah, dan NAPZA.
@@ -71,7 +71,7 @@ FG DIY/
 │   │       ├── Roster3DCard.tsx            # 3D Flip card effect
 │   │       └── TeamSection.tsx             # Container galeri anggota
 │   ├── data/
-│   │   ├── cabinetData.ts                  # Database 45 pengurus & 6 divisi
+│   │   ├── cabinetData.ts                  # Database 39 pengurus & 6 divisi
 │   │   └── programsData.ts                 # Database program & linimasa
 │   ├── types/
 │   │   └── index.ts                        # TypeScript interfaces
