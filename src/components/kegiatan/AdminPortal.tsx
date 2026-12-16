@@ -621,6 +621,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ isOpen, onClose }) => 
   const [adding, setAdding] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const [isRemoteMode, setIsRemoteMode] = useState(false);
+  const [showChangePw, setShowChangePw] = useState(false);
+  const [currentPwInput, setCurrentPwInput] = useState('');
+  const [newPwInput, setNewPwInput] = useState('');
+  const [confirmPwInput, setConfirmPwInput] = useState('');
+  const [isChangingPw, setIsChangingPw] = useState(false);
+  const [changePwError, setChangePwError] = useState('');
 
   const showToast = useCallback((message: string, type: 'success' | 'error' = 'success') => {
     setToast({ message, type });
@@ -645,8 +652,12 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ isOpen, onClose }) => 
     document.body.style.overflow = 'hidden';
     const loadPortal = async () => {
       try {
-        const authenticated = await kegiatanStore.isLoggedIn();
+        const [remote, authenticated] = await Promise.all([
+          kegiatanStore.isRemoteMode(),
+          kegiatanStore.isLoggedIn(),
+        ]);
         if (!active) return;
+        setIsRemoteMode(remote);
         setLoggedIn(authenticated);
         if (authenticated) await refresh();
       } catch (reason) {
@@ -715,6 +726,37 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ isOpen, onClose }) => 
       setPassword('');
     } catch (reason) {
       showToast(reason instanceof Error ? reason.message : 'Logout gagal.', 'error');
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setChangePwError('');
+    if (!currentPwInput) {
+      setChangePwError('Masukkan kata sandi saat ini.');
+      return;
+    }
+    if (newPwInput.length < 8) {
+      setChangePwError('Kata sandi baru minimal 8 karakter.');
+      return;
+    }
+    if (newPwInput !== confirmPwInput) {
+      setChangePwError('Konfirmasi kata sandi baru tidak cocok.');
+      return;
+    }
+
+    setIsChangingPw(true);
+    try {
+      await kegiatanStore.changePassword(currentPwInput, newPwInput);
+      setShowChangePw(false);
+      setCurrentPwInput('');
+      setNewPwInput('');
+      setConfirmPwInput('');
+      showToast('Kata sandi admin berhasil diperbarui & dienkripsi di database ✓');
+    } catch (reason) {
+      setChangePwError(reason instanceof Error ? reason.message : 'Gagal mengubah kata sandi.');
+    } finally {
+      setIsChangingPw(false);
     }
   };
 
@@ -849,6 +891,19 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ isOpen, onClose }) => 
               </div>
             </div>
             <div className="flex items-center gap-2">
+              {loggedIn && isRemoteMode && (
+                <button
+                  onClick={() => {
+                    setChangePwError('');
+                    setShowChangePw(true);
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition-all"
+                  title="Ubah Kata Sandi Admin (Terenkripsi di Database)"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Ubah Sandi</span>
+                </button>
+              )}
               {loggedIn && (
                 <button
                   onClick={handleLogout}
@@ -1305,6 +1360,104 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ isOpen, onClose }) => 
               onSave={handleSave}
               onCancel={() => { setAdding(false); setEditing(null); }}
             />
+          )}
+        </AnimatePresence>
+
+        {/* Change Password Modal */}
+        <AnimatePresence>
+          {showChangePw && (
+            <motion.div
+              className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <form
+                onSubmit={handleChangePassword}
+                className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full border border-slate-200 space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-sky-50 text-[#008dd3]">
+                      <KeyRound className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="font-black text-slate-900 text-sm">Ubah Kata Sandi Admin</h4>
+                      <p className="text-[11px] text-slate-500">Disimpan terenkripsi (scrypt) di database</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowChangePw(false)}
+                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Saat Ini</label>
+                  <input
+                    type="password"
+                    value={currentPwInput}
+                    onChange={(e) => setCurrentPwInput(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#008dd3]/30"
+                    placeholder="Masukkan kata sandi saat ini"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Baru (min. 8 karakter)</label>
+                  <input
+                    type="password"
+                    value={newPwInput}
+                    onChange={(e) => setNewPwInput(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#008dd3]/30"
+                    placeholder="Minimal 8 karakter"
+                    minLength={8}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Konfirmasi Kata Sandi Baru</label>
+                  <input
+                    type="password"
+                    value={confirmPwInput}
+                    onChange={(e) => setConfirmPwInput(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#008dd3]/30"
+                    placeholder="Ulangi kata sandi baru"
+                    minLength={8}
+                    required
+                  />
+                </div>
+
+                {changePwError && (
+                  <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 flex items-center gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{changePwError}</span>
+                  </p>
+                )}
+
+                <div className="flex gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowChangePw(false)}
+                    className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isChangingPw}
+                    className="flex-1 py-2.5 rounded-xl bg-[#008dd3] hover:bg-[#0079b8] text-white text-xs font-bold disabled:opacity-60"
+                  >
+                    {isChangingPw ? 'Menyimpan...' : 'Simpan Sandi'}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
           )}
         </AnimatePresence>
 

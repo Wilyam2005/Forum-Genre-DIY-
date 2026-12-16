@@ -28,10 +28,20 @@ Caddy akan meminta sertifikat HTTPS otomatis setelah DNS mengarah ke VPS.
 3. Unggah folder `deploy/genre/` dan pasang dependency dengan `npm ci --omit=dev`.
 4. Atur environment variables aplikasi Node.js:
    - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` dari panel hosting.
-   - `ADMIN_PASSWORD` minimal 12 karakter.
+   - `ADMIN_PASSWORD` minimal 8 karakter (otomatis dienkripsi dengan `scrypt` dan disimpan ke tabel `pengaturan` dengan key `admin_password_hash`; setelah tersimpan di DB, Anda juga dapat menghapus `ADMIN_PASSWORD` dari `.env` jika ingin mengandalkan DB sepenuhnya).
    - `SESSION_SECRET` berupa secret acak minimal 32 karakter.
    - `PORT` sesuai port yang disediakan hosting.
 5. Jalankan `npm start` dan arahkan domain ke aplikasi Node.js sesuai panduan provider.
+
+## Mengubah Kata Sandi Admin (Terenkripsi di Database)
+
+Kata sandi Portal Admin disimpan dalam bentuk hash terenkripsi (`scrypt$<salt>$<hash>`) pada tabel MySQL `pengaturan` (`key = 'admin_password_hash'`). Anda dapat mengubahnya dengan salah satu cara berikut:
+- **Melalui Portal Admin Web**: login ke Portal Admin → klik tombol **Ubah Sandi** di pojok kanan atas.
+- **Melalui Terminal Server**: jalankan dari folder `deploy/genre/`:
+  ```bash
+  npm run admin:password -- "PasswordBaruMin8Karakter"
+  ```
+- **Melalui `.env`**: ubah nilai `ADMIN_PASSWORD` di `.env` lalu restart aplikasi Node.js; server akan otomatis mengenkripsi ulang dan memperbarui hash di database.
 
 ## Database dan keamanan
 

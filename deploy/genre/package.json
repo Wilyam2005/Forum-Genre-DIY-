@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "db:export": "node server/export-sql.js",
+    "admin:password": "node server/set-password.js",
     "start": "node server/index.js"
   },
   "engines": {

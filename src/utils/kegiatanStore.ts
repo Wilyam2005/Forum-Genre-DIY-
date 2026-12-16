@@ -5,14 +5,47 @@ const ADMIN_KEY = 'genre_diy_admin_auth';
 const FEATURED_NEWS_KEY = 'genre_diy_featured_news';
 const QUICK_LINKS_KEY = 'genre_diy_quick_links';
 const QUICK_LINKS_CHANGED_EVENT = 'genre:quick-links-changed';
-const API_BASE_URL = import.meta.env.VITE_API_URL || '';
-const USE_REMOTE_API = import.meta.env.MODE === 'deploy' && Boolean(API_BASE_URL);
+const EXPLICIT_API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.MODE === 'deploy' ? '/api' : '');
+let resolvedApiBaseUrl = EXPLICIT_API_BASE_URL;
+let remoteProbePromise: Promise<boolean> | null = null;
+
+async function isRemoteApiAvailable(): Promise<boolean> {
+  if (resolvedApiBaseUrl) return true;
+  if (import.meta.env.DEV) return false;
+  if (!remoteProbePromise) {
+    remoteProbePromise = (async () => {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 2500);
+      try {
+        const response = await fetch('/api/health', {
+          method: 'GET',
+          credentials: 'same-origin',
+          signal: controller.signal,
+        });
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok || !contentType.includes('application/json')) return false;
+        const data = await response.json().catch(() => null) as { status?: string } | null;
+        if (data?.status === 'ok') {
+          resolvedApiBaseUrl = '/api';
+          return true;
+        }
+        return false;
+      } catch {
+        return false;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    })();
+  }
+  return remoteProbePromise;
+}
 
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const baseUrl = resolvedApiBaseUrl || '/api';
+  const response = await fetch(`${baseUrl}${path}`, {
     ...init,
     headers,
     credentials: 'same-origin',
@@ -316,7 +349,7 @@ const LOCAL_ADMIN_PASSWORD = import.meta.env.VITE_LOCAL_ADMIN_PASSWORD || '';
 
 function loginLocal(password: string): boolean {
   if (!LOCAL_ADMIN_PASSWORD) {
-    throw new Error('Portal Admin lokal belum dikonfigurasi. Atur VITE_LOCAL_ADMIN_PASSWORD di .env.development.local.');
+    throw new Error('Backend API tidak aktif dan VITE_LOCAL_ADMIN_PASSWORD belum diatur pada environment.');
   }
   if (password === LOCAL_ADMIN_PASSWORD) {
     localStorage.setItem(ADMIN_KEY, 'true');
@@ -383,40 +416,44 @@ function notifyQuickLinksChanged(): void {
 }
 
 export const kegiatanStore = {
+  async isRemoteMode(): Promise<boolean> {
+    return isRemoteApiAvailable();
+  },
   async getAll(): Promise<Kegiatan[]> {
-    return USE_REMOTE_API ? apiFetch('/admin/kegiatan') : getAllLocal();
+    return (await isRemoteApiAvailable()) ? apiFetch('/admin/kegiatan') : getAllLocal();
   },
   async getPublished(): Promise<Kegiatan[]> {
-    return USE_REMOTE_API ? apiFetch('/kegiatan') : getPublishedLocal();
+    return (await isRemoteApiAvailable()) ? apiFetch('/kegiatan') : getPublishedLocal();
   },
   async getById(id: string): Promise<Kegiatan | undefined> {
-    return USE_REMOTE_API ? apiFetch(`/kegiatan/${encodeURIComponent(id)}`) : getByIdLocal(id);
+    return (await isRemoteApiAvailable()) ? apiFetch(`/kegiatan/${encodeURIComponent(id)}`) : getByIdLocal(id);
   },
   async create(data: Omit<Kegiatan, 'id' | 'dibuatPada' | 'diperbarui' | 'jumlahViews'>): Promise<Kegiatan> {
-    return USE_REMOTE_API
+    return (await isRemoteApiAvailable())
       ? apiFetch('/admin/kegiatan', { method: 'POST', body: JSON.stringify(data) })
       : createLocal(data);
   },
   async update(id: string, data: Partial<Kegiatan>): Promise<Kegiatan | null> {
-    return USE_REMOTE_API
+    return (await isRemoteApiAvailable())
       ? apiFetch(`/admin/kegiatan/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(data) })
       : updateLocal(id, data);
   },
   async remove(id: string): Promise<boolean> {
-    if (!USE_REMOTE_API) return removeLocal(id);
+    if (!(await isRemoteApiAvailable())) return removeLocal(id);
     await apiFetch(`/admin/kegiatan/${encodeURIComponent(id)}`, { method: 'DELETE' });
     return true;
   },
   async incrementViews(id: string): Promise<void> {
-    if (USE_REMOTE_API) {
+    if (await isRemoteApiAvailable()) {
       await apiFetch(`/kegiatan/${encodeURIComponent(id)}/views`, { method: 'POST' });
       return;
     }
     incrementViewsLocal(id);
   },
   async login(password: string): Promise<boolean> {
-    if (!USE_REMOTE_API) return loginLocal(password);
-    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    if (!(await isRemoteApiAvailable())) return loginLocal(password);
+    const baseUrl = resolvedApiBaseUrl || '/api';
+    const response = await fetch(`${baseUrl}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
@@ -427,46 +464,55 @@ export const kegiatanStore = {
     if (!response.ok) throw new Error(result?.error || `Login gagal (${response.status}).`);
     return true;
   },
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    if (!(await isRemoteApiAvailable())) {
+      throw new Error('Ubah kata sandi database hanya tersedia saat terhubung ke backend API.');
+    }
+    await apiFetch('/admin/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+  },
   async logout(): Promise<void> {
-    if (USE_REMOTE_API) {
+    if (await isRemoteApiAvailable()) {
       await apiFetch('/auth/logout', { method: 'POST' });
       return;
     }
     logoutLocal();
   },
   async isLoggedIn(): Promise<boolean> {
-    return USE_REMOTE_API ? apiFetch('/auth/session') : isLoggedInLocal();
+    return (await isRemoteApiAvailable()) ? apiFetch('/auth/session') : isLoggedInLocal();
   },
   async getFeaturedNewsId(): Promise<string | null> {
-    if (!USE_REMOTE_API) return getFeaturedNewsIdLocal();
+    if (!(await isRemoteApiAvailable())) return getFeaturedNewsIdLocal();
     const featured = await apiFetch<Kegiatan | null>('/featured');
     return featured?.id || null;
   },
   async getFeaturedNews(): Promise<Kegiatan | null> {
-    if (USE_REMOTE_API) return apiFetch('/featured');
+    if (await isRemoteApiAvailable()) return apiFetch('/featured');
     const id = getFeaturedNewsIdLocal();
     return id ? getPublishedLocal().find((item) => item.id === id) || null : null;
   },
   async setFeaturedNewsId(id: string | null): Promise<void> {
-    if (USE_REMOTE_API) {
+    if (await isRemoteApiAvailable()) {
       await apiFetch('/admin/featured', { method: 'PUT', body: JSON.stringify({ id }) });
       return;
     }
     setFeaturedNewsIdLocal(id);
   },
   async getQuickLinks(): Promise<TautanCepat[]> {
-    if (USE_REMOTE_API) return apiFetch('/quick-links');
+    if (await isRemoteApiAvailable()) return apiFetch('/quick-links');
     return getQuickLinksLocal().sort((a, b) => a.urutan - b.urutan);
   },
   async createQuickLink(data: Omit<TautanCepat, 'id' | 'urutan'>): Promise<TautanCepat> {
-    const link = USE_REMOTE_API
+    const link = (await isRemoteApiAvailable())
       ? await apiFetch<TautanCepat>('/admin/quick-links', { method: 'POST', body: JSON.stringify(data) })
       : createQuickLinkLocal(data);
     notifyQuickLinksChanged();
     return link;
   },
   async updateQuickLink(id: string, data: Pick<TautanCepat, 'label' | 'url'>): Promise<TautanCepat | null> {
-    const link = USE_REMOTE_API
+    const link = (await isRemoteApiAvailable())
       ? await apiFetch<TautanCepat>(`/admin/quick-links/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(data) })
       : updateQuickLinkLocal(id, data);
     notifyQuickLinksChanged();
@@ -474,7 +520,7 @@ export const kegiatanStore = {
   },
   async removeQuickLink(id: string): Promise<boolean> {
     let removed: boolean;
-    if (USE_REMOTE_API) {
+    if (await isRemoteApiAvailable()) {
       await apiFetch(`/admin/quick-links/${encodeURIComponent(id)}`, { method: 'DELETE' });
       removed = true;
     } else {

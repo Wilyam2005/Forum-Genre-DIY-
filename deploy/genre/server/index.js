@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { createConnection, createPool } from 'mysql2/promise';
+import { digestEnvPassword, hashPassword, verifyPassword } from './password.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const deploymentDirectory = path.resolve(currentDirectory, '..');
@@ -18,9 +19,6 @@ const allowedCategories = new Set([
   'Pelatihan', 'Kunjungan', 'Kampanye', 'Lainnya',
 ]);
 
-if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 12) {
-  throw new Error('ADMIN_PASSWORD wajib diatur dan minimal 12 karakter.');
-}
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
   throw new Error('SESSION_SECRET wajib diatur dan minimal 32 karakter.');
 }
@@ -81,6 +79,37 @@ try {
       await initializationConnection.rollback();
       throw error;
     }
+  }
+
+  const [settingRows] = await initializationConnection.execute(
+    'SELECT `key`, `value` FROM pengaturan WHERE `key` IN (?, ?)',
+    ['admin_password_hash', 'admin_password_env_digest'],
+  );
+  const settingsMap = new Map(settingRows.map((row) => [row.key, row.value]));
+  const existingDbHash = settingsMap.get('admin_password_hash') || '';
+  const existingEnvDigest = settingsMap.get('admin_password_env_digest') || '';
+  const envAdminPassword = process.env.ADMIN_PASSWORD || '';
+
+  if (envAdminPassword) {
+    if (envAdminPassword.length < 8) {
+      throw new Error('ADMIN_PASSWORD minimal 8 karakter.');
+    }
+    const nextDigest = digestEnvPassword(envAdminPassword, process.env.SESSION_SECRET);
+    if (!existingDbHash || existingEnvDigest !== nextDigest) {
+      const encryptedHash = hashPassword(envAdminPassword);
+      await initializationConnection.execute(
+        'INSERT INTO pengaturan (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)',
+        ['admin_password_hash', encryptedHash],
+      );
+      await initializationConnection.execute(
+        'INSERT INTO pengaturan (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)',
+        ['admin_password_env_digest', nextDigest],
+      );
+    }
+  } else if (!existingDbHash) {
+    throw new Error(
+      'Kata sandi admin belum tersedia di database (pengaturan.admin_password_hash) maupun ADMIN_PASSWORD di .env.',
+    );
   }
 } finally {
   await initializationConnection.end();
@@ -233,11 +262,25 @@ app.get('/api/health', asyncRoute(async (_request, response) => {
   response.json({ status: 'ok' });
 }));
 
-app.post('/api/auth/login', (request, response) => {
+app.post('/api/auth/login', asyncRoute(async (request, response) => {
   const password = request.body?.password;
-  const expected = Buffer.from(process.env.ADMIN_PASSWORD);
-  const supplied = Buffer.from(typeof password === 'string' ? password : '');
-  const matches = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+  if (typeof password !== 'string' || !password) {
+    response.status(401).json({ error: 'Kata sandi admin salah.' });
+    return;
+  }
+
+  const rows = await query('SELECT `value` FROM pengaturan WHERE `key` = ?', ['admin_password_hash']);
+  const storedHash = rows.length ? rows[0].value : '';
+  let matches = false;
+
+  if (storedHash) {
+    matches = verifyPassword(password, storedHash);
+  } else if (process.env.ADMIN_PASSWORD) {
+    const expected = Buffer.from(process.env.ADMIN_PASSWORD);
+    const supplied = Buffer.from(password);
+    matches = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+  }
+
   if (!matches) {
     response.status(401).json({ error: 'Kata sandi admin salah.' });
     return;
@@ -252,7 +295,42 @@ app.post('/api/auth/login', (request, response) => {
   if (request.secure) cookieOptions.push('Secure');
   response.setHeader('Set-Cookie', cookieOptions.join('; '));
   response.json({ authenticated: true });
-});
+}));
+
+app.post('/api/admin/auth/change-password', requireAdmin, asyncRoute(async (request, response) => {
+  const { currentPassword, newPassword } = request.body || {};
+  if (typeof currentPassword !== 'string' || !currentPassword) {
+    response.status(400).json({ error: 'Kata sandi saat ini wajib diisi.' });
+    return;
+  }
+  if (typeof newPassword !== 'string' || newPassword.length < 8) {
+    response.status(400).json({ error: 'Kata sandi baru minimal 8 karakter.' });
+    return;
+  }
+
+  const rows = await query('SELECT `value` FROM pengaturan WHERE `key` = ?', ['admin_password_hash']);
+  const storedHash = rows.length ? rows[0].value : '';
+  let currentMatches = false;
+  if (storedHash) {
+    currentMatches = verifyPassword(currentPassword, storedHash);
+  } else if (process.env.ADMIN_PASSWORD) {
+    const expected = Buffer.from(process.env.ADMIN_PASSWORD);
+    const supplied = Buffer.from(currentPassword);
+    currentMatches = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+  }
+
+  if (!currentMatches) {
+    response.status(401).json({ error: 'Kata sandi saat ini salah.' });
+    return;
+  }
+
+  const nextHash = hashPassword(newPassword);
+  await database.execute(
+    'INSERT INTO pengaturan (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)',
+    ['admin_password_hash', nextHash],
+  );
+  response.json({ ok: true });
+}));
 
 app.post('/api/auth/logout', (_request, response) => {
   response.setHeader('Set-Cookie', `${sessionCookie}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);

@@ -1,11 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hashPassword } from './password.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const deploymentDirectory = path.resolve(currentDirectory, '..');
 const schema = fs.readFileSync(path.join(currentDirectory, 'schema.sql'), 'utf8').trim();
 const seed = JSON.parse(fs.readFileSync(path.join(currentDirectory, 'seed.json'), 'utf8'));
+const initialAdminPassword = process.env.ADMIN_PASSWORD || 'GenreDIY2026';
+const encryptedAdminHash = hashPassword(initialAdminPassword);
 
 function sqlText(value) {
   if (value === null || value === undefined) return 'NULL';
@@ -30,6 +33,10 @@ const sql = [
   '',
   'INSERT IGNORE INTO kegiatan (id, payload, diterbitkan, jadwal_terbit, tanggal, dibuat_pada) VALUES',
   `${rows.join(',\n')};`,
+  '',
+  '-- Kata sandi admin terenkripsi (scrypt). Jika ADMIN_PASSWORD pada .env diubah/diatur, server otomatis menyinkronkannya saat startup.',
+  'INSERT IGNORE INTO pengaturan (`key`, `value`) VALUES',
+  `  (${sqlText('admin_password_hash')}, ${sqlText(encryptedAdminHash)});`,
   '',
 ].join('\n');
 
