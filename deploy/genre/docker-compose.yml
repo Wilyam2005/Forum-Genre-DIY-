@@ -10,7 +10,7 @@ services:
       DB_NAME: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env}
       DB_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
       DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
     depends_on:
       mysql:
